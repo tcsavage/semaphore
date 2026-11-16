@@ -7,6 +7,7 @@
     "node": ">=22.18"
   },
   "scripts": {
+    "dev": "pnpm build && pnpm --filter @semaphore/demo dev",
     "build": "pnpm -r build",
     "typecheck": "pnpm -r typecheck",
     "test": "pnpm -r test",

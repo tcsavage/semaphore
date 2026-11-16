@@ -1,0 +1,52 @@
+/* Demo layout only. Everything visual comes from the Semaphore stylesheets. */
+
+h1, p { margin: 0; }
+
+.page {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: var(--space-6);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.page-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+}
+
+.row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); }
+.stack { display: flex; flex-direction: column; gap: var(--space-4); }
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: var(--space-4);
+}
+
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
+  gap: var(--space-4);
+  align-items: start;
+}
+.tiles-wide { grid-template-columns: repeat(auto-fit, minmax(min(100%, 560px), 1fr)); }
+
+.meters {
+  display: grid;
+  gap: var(--space-3);
+  --sm-meter-label: 64px;
+  --sm-meter-value: 22ch;
+}
+
+.weights { display: grid; gap: var(--space-3); padding-bottom: var(--space-2); }
+.weight-row { display: grid; grid-template-columns: 80px 1fr; align-items: center; gap: var(--space-3); }
+
+@media (max-width: 600px) {
+  .page { padding: var(--space-4); }
+  .weight-row { grid-template-columns: 1fr; gap: var(--space-1); }
+}
