@@ -1,0 +1,24 @@
+/* Story frames. Everything inside comes from the Semaphore stylesheets. */
+
+.sb-frame {
+  background: var(--surface);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 24px;
+  padding: var(--space-5);
+  min-height: 100%;
+  box-sizing: border-box;
+}
+
+.sb-both {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
+  min-height: 100vh;
+}
+
+/* Layout helpers for stories. */
+.sb-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); }
+.sb-stack { display: flex; flex-direction: column; gap: var(--space-4); }
+.sb-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: var(--space-4); }
+.sb-narrow { max-width: 560px; }
