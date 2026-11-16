@@ -1,0 +1,271 @@
+/* Semaphore — component styles. Every value comes from @semaphore/tokens/tokens.css.
+   Load after tokens.css and typography.css. The classes also work without React:
+   .sm-pat-*, .sm-hazard, .sm-hue-*, .sm-u and the .sm-dg-* diagram classes. */
+
+/* ---- base ---- */
+:where(body) { margin: 0; font-family: var(--font-sans); background: var(--surface); color: var(--ink); font-size: 16px; line-height: 24px; }
+.sm-muted { color: var(--ink-muted); }
+
+/* ---- focus: neutral, never a signal ---- */
+:where(button, a, input, select, [tabindex]):focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--surface), 0 0 0 calc(2px + var(--stroke-focus)) var(--focus-ring);
+}
+
+/* ---- patterns: secondary channel, drawn in pattern-ink over a hue fill ---- */
+.sm-pat-dots   { background-image: radial-gradient(circle, var(--pattern-ink) var(--pattern-dot), transparent calc(var(--pattern-dot) + 0.5px)); background-size: var(--pattern-pitch) var(--pattern-pitch); background-position: center; }
+.sm-pat-hlines { background-image: repeating-linear-gradient(0deg, var(--pattern-ink) 0 var(--pattern-weight), transparent var(--pattern-weight) var(--pattern-pitch)); }
+.sm-pat-vlines { background-image: repeating-linear-gradient(90deg, var(--pattern-ink) 0 var(--pattern-weight), transparent var(--pattern-weight) var(--pattern-pitch)); }
+.sm-pat-grid   { background-image: repeating-linear-gradient(0deg, var(--pattern-ink) 0 var(--pattern-weight), transparent var(--pattern-weight) var(--pattern-pitch)),
+                                   repeating-linear-gradient(90deg, var(--pattern-ink) 0 var(--pattern-weight), transparent var(--pattern-weight) var(--pattern-pitch)); }
+/* RESERVED: hazard stripes (the stripes, not the hue). Only red/orange + hazard-band, only for warn/danger. */
+.sm-hazard     { background-image: repeating-linear-gradient(-45deg, var(--hazard-band) 0 calc(var(--hazard-pitch) / 2), transparent calc(var(--hazard-pitch) / 2) var(--hazard-pitch)); }
+
+.sm-symbol { flex: none; display: inline-block; vertical-align: middle; }
+.sm-mark { flex: none; display: inline-block; border-radius: var(--radius-sm); vertical-align: middle; }
+
+/* ---- Legend ---- */
+.sm-legend { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-4); }
+.sm-legend-v { flex-direction: column; gap: var(--space-2); }
+.sm-legend-item { display: inline-flex; align-items: center; gap: var(--space-2); color: var(--ink); }
+.sm-legend-value { margin-left: auto; padding-left: var(--space-3); font-family: var(--font-mono); font-size: 14px; color: var(--ink-muted); font-variant-numeric: tabular-nums; }
+
+/* ---- Tag ---- */
+.sm-tag { display: inline-flex; align-items: center; gap: var(--space-1); height: 24px; padding: 0 var(--space-2); border-radius: var(--radius-sm);
+  font-size: 13px; line-height: 16px; font-weight: 600; letter-spacing: 0.01em; white-space: nowrap; }
+.sm-tag.sm-w-text { padding: 0; }
+
+/* ---- Status ---- */
+.sm-status { display: inline-flex; border-radius: var(--radius-sm); padding: 0; }
+.sm-status-inner { display: inline-flex; align-items: center; gap: var(--space-1); height: 24px; padding: 0 var(--space-2) 0 6px; border-radius: var(--radius-sm);
+  font-size: 13px; line-height: 16px; font-weight: 600; letter-spacing: 0.01em; white-space: nowrap; }
+.sm-status-inner.sm-w-text { padding: 0; }
+/* hazard statuses: a striped tab at the start, the label on a clean ground, one solid border round both */
+.sm-status-hazard .sm-status-inner { padding-left: 20px; box-shadow: inset 0 0 0 1.5px var(--h-edge);
+  background: repeating-linear-gradient(-45deg, var(--hazard-band) 0 3px, var(--h) 3px 6px) left / 13px 100% no-repeat, var(--sm-ground, var(--surface-raised)); }
+.sm-status-hazard .sm-w-fill { --sm-ground: var(--h-soft); }
+.sm-status-hazard .sm-w-outline { --sm-ground: var(--surface-raised); color: var(--ink); }
+
+/* ---- HazardBanner ---- */
+.sm-banner { border: var(--stroke-hair) solid; border-radius: var(--radius-md); overflow: hidden; }
+.sm-banner-tape { height: 8px; }
+.sm-banner-body { display: flex; align-items: flex-start; gap: var(--space-3); padding: var(--space-3) var(--space-4); }
+.sm-banner-text { flex: 1; min-width: 0; }
+.sm-banner-detail { color: var(--ink); margin-top: 2px; }
+
+/* ---- Stat ---- */
+.sm-stat { background: var(--surface-raised); border: var(--stroke-hair) solid var(--line); border-radius: var(--radius-md); padding: var(--space-4); min-width: 200px; box-sizing: border-box; }
+.sm-stat-head { display: flex; align-items: center; gap: var(--space-2); color: var(--ink-muted); min-height: 24px; }
+.sm-stat-head .sm-status { margin-left: auto; }
+.sm-stat-value { display: flex; align-items: baseline; gap: var(--space-1); margin-top: var(--space-2); }
+.sm-stat-unit { font-family: var(--font-mono); font-size: 16px; color: var(--ink-muted); }
+.sm-stat-delta { margin-top: var(--space-1); font-size: 13px; color: var(--ink); }
+
+/* ---- Bars ---- */
+.sm-bars { display: grid; grid-template-columns: max-content 1fr max-content; gap: 6px var(--space-3); align-items: center; }
+.sm-bar-row { display: contents; }
+.sm-bar-label { display: inline-flex; align-items: center; gap: var(--space-2); color: var(--ink); }
+.sm-bar-track { height: 14px; display: block; }
+.sm-bar { display: block; height: 100%; border-radius: var(--radius-none); min-width: 2px; }
+.sm-bar-value { text-align: right; color: var(--ink); }
+
+/* ---- Button ---- */
+.sm-btn { font: inherit; font-size: 14px; font-weight: 600; height: 36px; padding: 0 var(--space-4); border-radius: var(--radius-md); cursor: pointer;
+  display: inline-flex; align-items: center; gap: var(--space-2); border: var(--stroke-hair) solid var(--line-strong); background: var(--surface-raised); color: var(--ink); }
+.sm-btn:hover { background: var(--selection); }
+.sm-btn-primary { background: var(--ink); border-color: var(--ink); color: var(--on-ink); }
+.sm-btn-primary:hover { background: var(--ink); opacity: 0.88; }
+.sm-btn-danger { border-color: var(--red); color: var(--red-ink); }
+.sm-btn-danger:hover { background: var(--red-soft); }
+.sm-btn:disabled { cursor: not-allowed; color: var(--ink-muted); border-color: var(--line); background: var(--surface-sunken); }
+
+/* ---- Glyph: a one-character text symbol in a fixed-width cell ---- */
+.sm-glyph { display: inline-flex; align-items: center; justify-content: center; flex: none; width: 1.3em; font-family: var(--font-mono); font-weight: 700;
+  font-size: 14px; line-height: 20px; font-variant-numeric: tabular-nums; font-feature-settings: "case" 1; }
+.sm-glyph-lg { font-size: 20px; line-height: 24px; }
+.sm-glyph-boxed { width: 20px; height: 20px; border-radius: var(--radius-sm); }
+.sm-glyph-lg.sm-glyph-boxed { width: 28px; height: 28px; }
+
+/* ---- ChangeList: files (or items) with a change glyph ---- */
+.sm-changes { list-style: none; margin: 0; padding: 0; font-size: 14px; line-height: 20px; }
+.sm-change-row { display: grid; grid-template-columns: max-content 1fr max-content; align-items: center; gap: var(--space-2); padding: 6px var(--space-3);
+  border-bottom: var(--stroke-hair) solid var(--line); }
+.sm-change-row:last-child { border-bottom: none; }
+.sm-change-path { font-family: var(--font-mono); color: var(--ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sm-change-remove .sm-change-path { color: var(--ink-muted); }
+.sm-change-counts { font-family: var(--font-mono); color: var(--ink-muted); display: inline-flex; gap: var(--space-3); font-variant-numeric: tabular-nums; }
+.sm-change-counts b { color: var(--ink); font-weight: 700; }
+
+/* ---- DiffHunk: change shown by glyph and text tone, never by red/green ---- */
+.sm-hunk { font-family: var(--font-mono); font-size: 13px; line-height: 20px; border: var(--stroke-hair) solid var(--line); border-radius: var(--radius-md); overflow: hidden; background: var(--surface-raised); }
+.sm-hunk-head { padding: 2px var(--space-3); background: var(--surface-sunken); color: var(--ink-muted); border-bottom: var(--stroke-hair) solid var(--line); }
+.sm-hunk-line { display: grid; grid-template-columns: 4ch 4ch 1.3em 1fr; column-gap: var(--space-2); padding-right: var(--space-3); }
+.sm-hunk-num { text-align: right; color: var(--ink-muted); user-select: none; }
+.sm-hunk-text { white-space: pre; overflow-x: auto; color: var(--ink); }
+.sm-hunk-remove { background: var(--surface-sunken); }
+.sm-hunk-remove .sm-hunk-text { color: var(--ink-muted); }
+.sm-tag-glyph { font-family: var(--font-mono); font-weight: 700; }
+/* Atkinson's ~ is small and low; scaled it matches the weight of + and − (still an ASCII tilde when copied). */
+.sm-glyph-tilde { display: inline-block; transform: scale(1.45) translateY(-0.04em); }
+
+/* ---- Colour weights (one per element) ----------------------------------
+   Elements set --h / --h-soft / --h-ink from their hue; --sm-icon is the icon colour.
+   fill    = soft ground, hue-ink text, hue icon        (primary dimension)
+   outline = hue border + hue icon, ink text            (secondary dimension)
+   text    = hue-ink text and icon, no ground, no border (tertiary dimension) */
+.sm-w-fill    { background: var(--h-soft); color: var(--h-ink); --sm-icon: var(--h-edge); }
+.sm-w-outline { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--h-edge); --sm-icon: var(--h-edge); }
+.sm-w-text    { background: transparent; color: var(--h-ink); --sm-icon: var(--h-ink); }
+.sm-tag.sm-w-fill { --sm-icon: var(--h-ink); }
+.sm-neutral.sm-w-fill    { background: var(--surface-sunken); color: var(--ink); box-shadow: inset 0 0 0 1px var(--line); --sm-icon: var(--ink-muted); }
+.sm-neutral.sm-w-outline { color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--line-strong); --sm-icon: var(--ink-muted); }
+.sm-neutral.sm-w-text    { color: var(--ink-muted); --sm-icon: var(--ink-muted); }
+.sm-status-unknown .sm-w-fill, .sm-status-unknown .sm-w-text { color: var(--ink-muted); }
+.sm-glyph.sm-w-text { color: var(--h-ink, var(--ink)); }
+.sm-glyph.sm-w-outline { color: var(--h-ink); }
+.sm-glyph.sm-neutral.sm-w-text, .sm-glyph.sm-neutral.sm-w-outline { color: var(--ink); }
+.sm-glyph.sm-neutral.sm-w-fill { color: var(--ink); }
+.sm-glyph.sm-w-fill { color: var(--h-ink); }
+
+/* ================= Data marks ================= */
+/* ---- Meter ---- */
+.sm-meter { display: grid; grid-template-columns: var(--sm-meter-label, auto) 1fr var(--sm-meter-value, auto); align-items: center; gap: var(--space-3); font-size: 13px; line-height: 16px; }
+.sm-meter-label { color: var(--ink-muted); font-weight: 600; letter-spacing: 0.01em; }
+.sm-meter-track { position: relative; display: block; height: 8px; background: var(--surface-sunken); box-shadow: inset 0 0 0 1px var(--line); border-radius: var(--radius-none); }
+.sm-meter-sm .sm-meter-track { height: 4px; }
+.sm-meter-fill { display: block; height: 100%; border-radius: var(--radius-none); }
+.sm-meter-target { position: absolute; top: -3px; bottom: -3px; width: 2px; margin-left: -1px; background: var(--ink); }
+.sm-meter-value { white-space: nowrap; font-family: var(--font-mono); font-size: 14px; line-height: 20px; color: var(--ink); font-variant-numeric: tabular-nums slashed-zero; text-align: right; min-width: 4ch; }
+.sm-meter:not(:has(.sm-meter-label)) { grid-template-columns: 1fr var(--sm-meter-value, auto); }
+
+/* ---- Sparkline ---- */
+.sm-spark { display: inline-flex; align-items: center; gap: var(--space-2); vertical-align: middle; }
+.sm-spark svg { display: block; overflow: visible; }
+.sm-spark-value { font-family: var(--font-mono); font-size: 14px; line-height: 20px; color: var(--ink); font-variant-numeric: tabular-nums slashed-zero; }
+
+/* ================= Containers ================= */
+/* ---- Card ---- */
+.sm-card { container-type: inline-size; display: flex; flex-direction: column; gap: var(--space-3); background: var(--surface-raised); color: var(--ink); border: var(--stroke-hair) solid var(--line);
+  border-radius: var(--radius-md); padding: var(--space-4); box-sizing: border-box; text-align: left; font: inherit; text-decoration: none; min-width: 0; }
+.sm-card-dense { padding: var(--space-3); gap: var(--space-2); }
+.sm-card-interactive { cursor: pointer; }
+.sm-card-interactive:hover { border-color: var(--line-strong); }
+.sm-card-selected { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
+.sm-card-head { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; grid-template-areas: "titles meta actions"; align-items: start; gap: var(--space-1) var(--space-2); }
+.sm-card-titles { grid-area: titles; min-width: 0; }
+.sm-card-meta { grid-area: meta; min-height: 24px; }
+.sm-card-actions { grid-area: actions; }
+@container (max-width: 340px) {
+  .sm-card-head { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "titles actions" "meta meta"; }
+  .sm-card-meta { justify-self: start; }
+}
+.sm-card-title { margin: 0; font-size: 16px; line-height: 24px; font-weight: 700; color: var(--ink); }
+.sm-card-subtitle { font-size: 13px; line-height: 16px; color: var(--ink-muted); margin-top: 2px; }
+.sm-card-meta, .sm-card-actions { flex: none; display: inline-flex; align-items: center; gap: var(--space-2); }
+.sm-card-body { font-size: 14px; line-height: 20px; min-width: 0; }
+.sm-card-foot { border-top: var(--stroke-hair) solid var(--line); padding-top: var(--space-3); margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: var(--space-3);
+  font-size: 12px; line-height: 16px; color: var(--ink-muted); }
+
+/* ---- List ---- */
+.sm-list { list-style: none; margin: 0; padding: 0; }
+.sm-list-item + .sm-list-item { border-top: var(--stroke-hair) solid var(--line); }
+.sm-list-plain .sm-list-item + .sm-list-item { border-top: none; }
+.sm-list-row { display: flex; align-items: center; gap: var(--space-3); width: 100%; box-sizing: border-box; padding: 10px var(--space-3); min-height: 44px;
+  background: none; border: 0; font: inherit; color: var(--ink); text-align: left; }
+.sm-list-dense .sm-list-row { padding: 6px var(--space-3); min-height: 32px; }
+button.sm-list-row { cursor: pointer; }
+button.sm-list-row:hover { background: var(--selection); }
+button.sm-list-row:disabled { cursor: not-allowed; color: var(--ink-muted); background: none; }
+.sm-list-selected .sm-list-row { background: var(--selection); }
+.sm-list-lead { flex: none; display: inline-flex; align-items: center; color: var(--ink-muted); font-family: var(--font-mono); font-size: 13px; }
+.sm-list-main { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.sm-list-title { font-size: 14px; line-height: 20px; overflow: hidden; text-overflow: ellipsis; }
+.sm-list-desc { font-size: 12px; line-height: 16px; color: var(--ink-muted); }
+.sm-list-trail { flex: none; display: inline-flex; align-items: center; gap: var(--space-2); font-family: var(--font-mono); font-size: 14px; color: var(--ink-muted); font-variant-numeric: tabular-nums; }
+
+/* ================= Disclosure & menus ================= */
+/* ---- Disclosure ---- */
+.sm-disc-trigger { display: flex; align-items: center; gap: var(--space-2); width: 100%; min-height: 36px; padding: 6px var(--space-2); margin: 0; background: none; border: 0;
+  border-radius: var(--radius-md); font: inherit; font-size: 14px; line-height: 20px; font-weight: 600; color: var(--ink); text-align: left; cursor: pointer; }
+.sm-disc-trigger:hover { background: var(--selection); }
+.sm-disc-chev { transition: transform 120ms ease-out; }
+.sm-disc-open > .sm-disc-trigger .sm-disc-chev { transform: rotate(90deg); }
+@media (prefers-reduced-motion: reduce) { .sm-disc-chev { transition: none; } }
+.sm-disc-summary { flex: 1; min-width: 0; }
+.sm-disc-meta { font-family: var(--font-mono); font-weight: 400; color: var(--ink-muted); font-variant-numeric: tabular-nums; }
+.sm-disc-panel { padding: var(--space-2) var(--space-2) var(--space-3) calc(var(--space-2) + 16px + var(--space-2)); font-size: 14px; line-height: 20px; }
+.sm-disc-section { border-top: var(--stroke-hair) solid var(--line); }
+.sm-disc-section > .sm-disc-trigger { font-size: 16px; line-height: 24px; font-weight: 700; min-height: 44px; border-radius: 0; }
+
+/* ---- Menu ---- */
+.sm-menu-wrap { position: relative; display: inline-block; }
+.sm-btn-icon { width: 28px; height: 28px; padding: 0; justify-content: center; border-color: transparent; background: transparent; }
+.sm-btn-icon:hover, .sm-btn-icon[aria-expanded="true"] { background: var(--selection); }
+.sm-menu { position: absolute; top: calc(100% + var(--space-1)); left: 0; z-index: 20; min-width: 200px; max-width: 320px; padding: var(--space-1);
+  background: var(--surface-raised); border: var(--stroke-hair) solid var(--line-strong); border-radius: var(--radius-lg); box-shadow: var(--shadow-pop); }
+.sm-menu-end { left: auto; right: 0; }
+.sm-menu-item { display: flex; align-items: center; gap: var(--space-2); width: 100%; min-height: 32px; padding: 0 var(--space-2); box-sizing: border-box; border: 0; border-radius: var(--radius-sm);
+  background: none; font: inherit; font-size: 14px; line-height: 20px; color: var(--ink); text-align: left; cursor: pointer; }
+.sm-menu-item:focus-visible { box-shadow: none; }
+.sm-menu-active { background: var(--selection); outline: 2px solid var(--focus-ring); outline-offset: -2px; }
+.sm-menu-item:not(:focus-visible).sm-menu-active { outline: none; }
+.sm-menu-item[aria-disabled="true"] { color: var(--ink-muted); cursor: not-allowed; }
+.sm-menu-check, .sm-menu-lead { flex: none; width: 16px; display: inline-flex; justify-content: center; }
+.sm-menu-lead:empty { display: none; }
+.sm-menu-label { flex: 1; min-width: 0; }
+.sm-menu-kbd { font-family: var(--font-mono); font-size: 12px; line-height: 16px; color: var(--ink-muted); }
+.sm-menu-danger { color: var(--red-ink); }
+.sm-menu-sep { height: 1px; margin: var(--space-1) calc(-1 * var(--space-1)); background: var(--line); }
+.sm-menu-heading { padding: var(--space-2) var(--space-2) var(--space-1); font-size: 12px; line-height: 16px; color: var(--ink-muted); }
+
+/* ================= Hue utility classes (for non-React use: SVG, plain HTML) ================= */
+.sm-hue-red    { --h: var(--red);    --h-soft: var(--red-soft);    --h-ink: var(--red-ink); --h-edge: var(--red-edge); }
+.sm-hue-orange { --h: var(--orange); --h-soft: var(--orange-soft); --h-ink: var(--orange-ink); --h-edge: var(--orange-edge); }
+.sm-hue-yellow { --h: var(--yellow); --h-soft: var(--yellow-soft); --h-ink: var(--yellow-ink); --h-edge: var(--yellow-edge); }
+.sm-hue-lime   { --h: var(--lime);   --h-soft: var(--lime-soft);   --h-ink: var(--lime-ink); --h-edge: var(--lime-edge); }
+.sm-hue-green  { --h: var(--green);  --h-soft: var(--green-soft);  --h-ink: var(--green-ink); --h-edge: var(--green-edge); }
+.sm-hue-teal   { --h: var(--teal);   --h-soft: var(--teal-soft);   --h-ink: var(--teal-ink); --h-edge: var(--teal-edge); }
+.sm-hue-blue   { --h: var(--blue);   --h-soft: var(--blue-soft);   --h-ink: var(--blue-ink); --h-edge: var(--blue-edge); }
+.sm-hue-purple { --h: var(--purple); --h-soft: var(--purple-soft); --h-ink: var(--purple-ink); --h-edge: var(--purple-edge); }
+
+/* ================= Diagrams (SVG) =================
+   Node ground + border = the node's primary category (fill weight). Shape = kind (rect: code,
+   dashed: external, cylinder: store). Edges take the category hue of the flow. Order is shown
+   by neutral numbered step badges. Hazards get the striped frame. Annotations are neutral. */
+.sm-dg { font-family: var(--font-sans); }
+.sm-dg text { font-family: var(--font-sans); }
+.sm-dg-node { fill: var(--h-soft, var(--surface-sunken)); stroke: var(--h-edge, var(--line-strong)); stroke-width: 1.5; }
+/* External (not ours): no ground, dashed concern-coloured border — the outline weight, reserved in diagrams for ownership. */
+.sm-dg-node.sm-dg-ext { fill: var(--surface-raised); stroke-dasharray: 6 4; }
+.sm-dg-lid.sm-dg-ext { stroke-dasharray: 6 4; }
+.sm-dg-lid { fill: none; stroke: var(--h-edge, var(--line-strong)); stroke-width: 1.5; }
+.sm-dg-name { font-size: 14px; font-weight: 700; fill: var(--ink); }
+.sm-dg-desc { font-size: 12px; fill: var(--ink-muted); }
+.sm-dg-role { font-size: 12px; font-weight: 600; fill: var(--ink-muted); }
+.sm-dg-role-hazard { fill: var(--red-ink); }
+.sm-dg-hazard { fill: var(--red); }
+.sm-dg-edge { fill: none; stroke: var(--h-edge, var(--ink-muted)); stroke-width: 1.75; stroke-linejoin: round; }
+.sm-dg-edge-alt { stroke-dasharray: 5 4; }
+.sm-dg-arrow { fill: var(--h-edge, var(--ink-muted)); }
+.sm-dg-label { font-size: 12px; fill: var(--ink-muted); paint-order: stroke; stroke: var(--surface-raised); stroke-width: 4px; stroke-linejoin: round; }
+.sm-dg-step rect { fill: var(--surface-raised); stroke: var(--ink); stroke-width: 1.25; }
+.sm-dg-step text { font-family: var(--font-mono); font-size: 12px; font-weight: 700; fill: var(--ink); }
+.sm-dg-region { fill: none; stroke: var(--line-strong); stroke-width: 1.5; }
+.sm-dg-region-label { font-size: 12px; font-weight: 700; fill: var(--ink-muted); }
+.sm-dg-path { font-family: var(--font-mono); font-size: 12px; fill: var(--ink-muted); }
+.sm-dg-note { fill: var(--surface-raised); stroke: var(--line-strong); stroke-width: 1.5; stroke-dasharray: 2 4; }
+.sm-dg-axis { font-size: 12px; fill: var(--ink-muted); }
+.sm-dg-axis-line { stroke: var(--line-strong); stroke-width: 1; }
+.sm-dg-item { cursor: pointer; outline: none; }
+.sm-dg-item:hover .sm-dg-node { stroke-width: 2.5; }
+.sm-dg-item:focus-visible .sm-dg-node, .sm-dg-item[aria-current="true"] .sm-dg-node { stroke: var(--focus-ring); stroke-width: 3; }
+
+/* ================= Underline weight: colour identity on a word, text stays ink =================
+   3px {hue}-edge bar, 4px below the baseline. Never on links (links are a thin neutral underline). */
+.sm-u { color: inherit; text-decoration-line: underline; text-decoration-color: var(--h-edge); text-decoration-thickness: 3px;
+  text-underline-offset: 4px; text-decoration-skip-ink: auto; text-decoration-style: solid; }
+.sm-u-double { text-decoration-style: double; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+.sm-u-dashed { text-decoration-style: dashed; }
+.sm-u-dotted { text-decoration-style: dotted; }
+.sm-tag.sm-w-underline { padding: 0; background: none; color: var(--ink); --sm-icon: var(--h-edge); }
+.sm-tag.sm-w-underline > span:last-child { text-decoration: underline 3px var(--h-edge); text-underline-offset: 4px; }
