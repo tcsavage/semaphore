@@ -1,4 +1,4 @@
-import { Menu, type MenuItem } from "@semaphore/react";
+import { Menu, type MenuItem } from "@tcsavage/semaphore-react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { useState } from "react";
 import { fn } from "storybook/test";

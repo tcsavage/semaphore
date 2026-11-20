@@ -7,8 +7,8 @@
     "node": ">=22.18"
   },
   "scripts": {
-    "dev": "pnpm build && pnpm --filter @semaphore/demo dev",
-    "storybook": "pnpm build && pnpm --filter @semaphore/storybook dev",
+    "dev": "pnpm build && pnpm --filter @tcsavage/semaphore-demo dev",
+    "storybook": "pnpm build && pnpm --filter @tcsavage/semaphore-storybook dev",
     "build": "pnpm -r build",
     "typecheck": "pnpm -r typecheck",
     "test": "pnpm -r test",

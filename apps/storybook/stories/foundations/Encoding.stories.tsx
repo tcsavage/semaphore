@@ -1,4 +1,4 @@
-import { capacity, encode, encodeUnderline, Mark, PATTERNS, Underline } from "@semaphore/react";
+import { capacity, encode, encodeUnderline, Mark, PATTERNS, Underline } from "@tcsavage/semaphore-react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { section } from "../guidelines";
 

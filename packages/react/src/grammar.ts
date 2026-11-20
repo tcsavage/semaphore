@@ -1,7 +1,7 @@
 // The encoding grammar: how a category index, a status or a change becomes a visual encoding.
 // Pure data and functions, no React — usable from D3, canvas or server code too.
 
-import { hues, type Hue } from "@semaphore/tokens";
+import { hues, type Hue } from "@tcsavage/semaphore-tokens";
 
 export type { Hue };
 

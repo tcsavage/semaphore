@@ -15,8 +15,8 @@ const componentFiles = import.meta.glob<string>("../guidelines/components/*.md",
 const ADAPTATIONS: [string | RegExp, string][] = [
   ["`Semaphore.encode(i)`", "`encode(i)`"],
   ["`Semaphore.SYMBOLS`", "`SYMBOLS`"],
-  ["(`components/bundle.css` imports them)", "(`@semaphore/tokens/fonts.css` imports them)"],
-  [/`bundle\.css` loads/g, "`@semaphore/tokens/fonts.css` loads"],
+  ["(`components/bundle.css` imports them)", "(`@tcsavage/semaphore-tokens/fonts.css` imports them)"],
+  [/`bundle\.css` loads/g, "`@tcsavage/semaphore-tokens/fonts.css` loads"],
   [", see the Diagram card", ""],
   ["(see Colour weights in the README)", "(see Colour weights under Foundations / Colour)"],
 ];

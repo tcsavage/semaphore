@@ -1,6 +1,6 @@
 // Fixture data for the demo: a small ingest pipeline.
 
-import { encode, type ChangeItem, type DiffLine, type StatusLevel } from "@semaphore/react";
+import { encode, type ChangeItem, type DiffLine, type StatusLevel } from "@tcsavage/semaphore-react";
 
 /** Services in canonical order. Each keeps the encoding its position gives it, everywhere. */
 export const SERVICES = [

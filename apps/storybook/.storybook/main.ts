@@ -13,7 +13,7 @@ const config: StorybookConfig = {
         // Read the component sources directly so edits hot-reload without rebuilding the package.
         alias: [
           {
-            find: /^@semaphore\/react$/,
+            find: /^@tcsavage\/semaphore-react$/,
             replacement: fileURLToPath(new URL("../../../packages/react/src/index.ts", import.meta.url)),
           },
         ],

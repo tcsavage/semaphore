@@ -1,4 +1,4 @@
-import { CATEGORY_SYMBOLS, encode, Tag, WEIGHTS } from "@semaphore/react";
+import { CATEGORY_SYMBOLS, encode, Tag, WEIGHTS } from "@tcsavage/semaphore-react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { hueArg, SERVICES, symbolArg, weightArg } from "../args";
 import { componentGuide } from "../guidelines";

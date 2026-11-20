@@ -1,4 +1,4 @@
-import { Stat } from "@semaphore/react";
+import { Stat } from "@tcsavage/semaphore-react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { hueArg, levelArg, patternArg, symbolArg } from "../args";
 import { componentGuide } from "../guidelines";

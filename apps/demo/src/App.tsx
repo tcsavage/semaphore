@@ -21,7 +21,7 @@ import {
   CATEGORY_SYMBOLS,
   type StatusLevel,
   type Weight,
-} from "@semaphore/react";
+} from "@tcsavage/semaphore-react";
 import { useEffect, useState, type ReactNode } from "react";
 import {
   CAPACITY,

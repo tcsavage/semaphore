@@ -1,4 +1,4 @@
-import { CATEGORY_SYMBOLS, HUES, Mark, PATTERNS } from "@semaphore/react";
+import { CATEGORY_SYMBOLS, HUES, Mark, PATTERNS } from "@tcsavage/semaphore-react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { hueArg, patternArg, symbolArg } from "../args";
 import { componentGuide } from "../guidelines";

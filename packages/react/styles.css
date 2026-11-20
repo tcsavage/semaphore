@@ -1,4 +1,4 @@
-/* Semaphore — component styles. Every value comes from @semaphore/tokens/tokens.css.
+/* Semaphore — component styles. Every value comes from @tcsavage/semaphore-tokens/tokens.css.
    Load after tokens.css and typography.css. The classes also work without React:
    .sm-pat-*, .sm-hazard, .sm-hue-*, .sm-u and the .sm-dg-* diagram classes. */
 

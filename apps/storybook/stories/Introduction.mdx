@@ -14,17 +14,17 @@ Use the **Theme** menu in the toolbar to switch between light, dark, or both sid
 ## Packages
 
 ```ts
-import "@semaphore/tokens/fonts.css";      // optional: Google Fonts
-import "@semaphore/tokens/tokens.css";
-import "@semaphore/tokens/typography.css";
-import "@semaphore/react/styles.css";
+import "@tcsavage/semaphore-tokens/fonts.css";      // optional: Google Fonts
+import "@tcsavage/semaphore-tokens/tokens.css";
+import "@tcsavage/semaphore-tokens/typography.css";
+import "@tcsavage/semaphore-react/styles.css";
 
-import { Stat, Status, encode } from "@semaphore/react";
-import { colorValue, hues } from "@semaphore/tokens";
+import { Stat, Status, encode } from "@tcsavage/semaphore-react";
+import { colorValue, hues } from "@tcsavage/semaphore-tokens";
 ```
 
 Set `data-theme="dark"` on `<html>` (or any subtree) for dark; light is the default.
 
-Outside React, reuse `@semaphore/react/styles.css` alone (`.sm-pat-*`, `.sm-hazard`, `.sm-hue-*`, `.sm-u`, `.sm-dg-*`). In matplotlib, Vega or D3, take colours from `@semaphore/tokens` in `hues` (cat-N) order and map patterns to hatches (`''`, `'..'`, `'--'`, `'||'`, `'++'`); never `'//'` or `'\\'`.
+Outside React, reuse `@tcsavage/semaphore-react/styles.css` alone (`.sm-pat-*`, `.sm-hazard`, `.sm-hue-*`, `.sm-u`, `.sm-dg-*`). In matplotlib, Vega or D3, take colours from `@tcsavage/semaphore-tokens` in `hues` (cat-N) order and map patterns to hatches (`''`, `'..'`, `'--'`, `'||'`, `'++'`); never `'//'` or `'\\'`.
 
 The guidelines on these pages are copied from the [Semaphore design system](https://claude.ai/artifact/FUYJJhpiydWw6qm8H1YRhq).

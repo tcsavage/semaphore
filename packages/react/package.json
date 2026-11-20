@@ -1,8 +1,16 @@
 {
-  "name": "@semaphore/react",
+  "name": "@tcsavage/semaphore-react",
   "version": "0.1.0",
   "description": "Semaphore React components: data marks, labels and signals, containers, commands and change views.",
   "license": "UNLICENSED",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tcsavage/semaphore.git",
+    "directory": "packages/react"
+  },
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  },
   "type": "module",
   "sideEffects": [
     "*.css"
@@ -24,7 +32,7 @@
     "test": "vitest run"
   },
   "dependencies": {
-    "@semaphore/tokens": "workspace:^"
+    "@tcsavage/semaphore-tokens": "workspace:^"
   },
   "peerDependencies": {
     "react": ">=18"

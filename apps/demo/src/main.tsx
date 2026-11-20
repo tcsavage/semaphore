@@ -1,7 +1,7 @@
-import "@semaphore/tokens/fonts.css";
-import "@semaphore/tokens/tokens.css";
-import "@semaphore/tokens/typography.css";
-import "@semaphore/react/styles.css";
+import "@tcsavage/semaphore-tokens/fonts.css";
+import "@tcsavage/semaphore-tokens/tokens.css";
+import "@tcsavage/semaphore-tokens/typography.css";
+import "@tcsavage/semaphore-react/styles.css";
 import "./app.css";
 
 import { StrictMode } from "react";

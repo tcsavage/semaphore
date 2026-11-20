@@ -1,4 +1,4 @@
-import { DiffHunk } from "@semaphore/react";
+import { DiffHunk } from "@tcsavage/semaphore-react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { hueArg } from "../args";
 import { componentGuide } from "../guidelines";

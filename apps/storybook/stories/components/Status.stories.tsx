@@ -1,4 +1,4 @@
-import { Status, WEIGHTS, type StatusLevel } from "@semaphore/react";
+import { Status, WEIGHTS, type StatusLevel } from "@tcsavage/semaphore-react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { levelArg, weightArg } from "../args";
 import { componentGuide } from "../guidelines";

@@ -1,4 +1,4 @@
-import { color, hues, usage, type ColorToken } from "@semaphore/tokens";
+import { color, hues, usage, type ColorToken } from "@tcsavage/semaphore-tokens";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import type { CSSProperties } from "react";
 import { section } from "../guidelines";

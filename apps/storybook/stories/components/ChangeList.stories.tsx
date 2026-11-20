@@ -1,4 +1,4 @@
-import { ChangeList } from "@semaphore/react";
+import { ChangeList } from "@tcsavage/semaphore-react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { componentGuide } from "../guidelines";
 

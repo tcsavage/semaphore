@@ -1,4 +1,4 @@
-import { Disclosure } from "@semaphore/react";
+import { Disclosure } from "@tcsavage/semaphore-react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { fn } from "storybook/test";
 import { componentGuide } from "../guidelines";

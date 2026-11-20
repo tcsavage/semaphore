@@ -1,8 +1,16 @@
 {
-  "name": "@semaphore/tokens",
+  "name": "@tcsavage/semaphore-tokens",
   "version": "0.1.0",
   "description": "Semaphore design tokens: colours (light and dark), type, spacing, radius, shadow, stroke and pattern, as TypeScript constants and CSS custom properties.",
   "license": "UNLICENSED",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tcsavage/semaphore.git",
+    "directory": "packages/tokens"
+  },
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  },
   "type": "module",
   "sideEffects": [
     "*.css"

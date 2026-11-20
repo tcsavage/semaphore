@@ -1,10 +1,10 @@
-import { CATEGORY_SYMBOLS, HUES, SymbolIcon, SYMBOLS, type SymbolName } from "@semaphore/react";
+import { CATEGORY_SYMBOLS, HUES, SymbolIcon, SYMBOLS, type SymbolName } from "@tcsavage/semaphore-react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { componentGuide } from "../guidelines";
 
 const meta: Meta<typeof SymbolIcon> = {
   title: "Components/Labels and signals/Symbol",
-  // Exported from @semaphore/react as both Symbol and SymbolIcon.
+  // Exported from @tcsavage/semaphore-react as both Symbol and SymbolIcon.
   component: SymbolIcon,
   args: { name: "star", size: 24, color: "var(--purple-edge)", title: "star" },
   argTypes: {

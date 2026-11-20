@@ -1,8 +1,8 @@
 // Semaphore React components. Load the stylesheets once, at the app root:
-//   import "@semaphore/tokens/fonts.css";       // optional: Google Fonts
-//   import "@semaphore/tokens/tokens.css";
-//   import "@semaphore/tokens/typography.css";
-//   import "@semaphore/react/styles.css";
+//   import "@tcsavage/semaphore-tokens/fonts.css";       // optional: Google Fonts
+//   import "@tcsavage/semaphore-tokens/tokens.css";
+//   import "@tcsavage/semaphore-tokens/typography.css";
+//   import "@tcsavage/semaphore-react/styles.css";
 
 export * from "./grammar.js";
 export { SYMBOLS, type ControlIcon, type SymbolName, type SymbolShape } from "./symbols.js";

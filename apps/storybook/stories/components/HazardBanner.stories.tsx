@@ -1,4 +1,4 @@
-import { Button, HazardBanner } from "@semaphore/react";
+import { Button, HazardBanner } from "@tcsavage/semaphore-react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { componentGuide } from "../guidelines";
 

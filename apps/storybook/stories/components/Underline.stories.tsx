@@ -1,4 +1,4 @@
-import { Underline, UNDERLINES } from "@semaphore/react";
+import { Underline, UNDERLINES } from "@tcsavage/semaphore-react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { hueArg } from "../args";
 import { componentGuide } from "../guidelines";

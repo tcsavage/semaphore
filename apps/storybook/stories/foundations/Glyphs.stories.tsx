@@ -1,4 +1,4 @@
-import { CHANGE, Glyph, HUES, Legend } from "@semaphore/react";
+import { CHANGE, Glyph, HUES, Legend } from "@tcsavage/semaphore-react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { section } from "../guidelines";
 

@@ -1,4 +1,4 @@
-import { Glyph, HUES } from "@semaphore/react";
+import { Glyph, HUES } from "@tcsavage/semaphore-react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { hueArg, weightArg } from "../args";
 import { componentGuide } from "../guidelines";

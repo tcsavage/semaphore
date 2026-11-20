@@ -1,4 +1,4 @@
-import { Legend } from "@semaphore/react";
+import { Legend } from "@tcsavage/semaphore-react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { SERVICES } from "../args";
 import { componentGuide } from "../guidelines";

@@ -1,6 +1,6 @@
 // Shared argTypes for the encoding props every component uses.
 
-import { CATEGORY_SYMBOLS, HUES, PATTERNS, WEIGHTS } from "@semaphore/react";
+import { CATEGORY_SYMBOLS, HUES, PATTERNS, WEIGHTS } from "@tcsavage/semaphore-react";
 
 export const hueArg = { control: "select", options: [...HUES] } as const;
 export const patternArg = { control: "select", options: [...PATTERNS] } as const;

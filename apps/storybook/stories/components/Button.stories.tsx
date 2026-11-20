@@ -1,4 +1,4 @@
-import { Button } from "@semaphore/react";
+import { Button } from "@tcsavage/semaphore-react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { fn } from "storybook/test";
 import { symbolArg } from "../args";

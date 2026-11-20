@@ -14,10 +14,10 @@ importers:
 
   apps/demo:
     dependencies:
-      '@semaphore/react':
+      '@tcsavage/semaphore-react':
         specifier: workspace:^
         version: link:../../packages/react
-      '@semaphore/tokens':
+      '@tcsavage/semaphore-tokens':
         specifier: workspace:^
         version: link:../../packages/tokens
       react:
@@ -45,10 +45,10 @@ importers:
 
   apps/storybook:
     dependencies:
-      '@semaphore/react':
+      '@tcsavage/semaphore-react':
         specifier: workspace:^
         version: link:../../packages/react
-      '@semaphore/tokens':
+      '@tcsavage/semaphore-tokens':
         specifier: workspace:^
         version: link:../../packages/tokens
       react:
@@ -88,7 +88,7 @@ importers:
 
   packages/react:
     dependencies:
-      '@semaphore/tokens':
+      '@tcsavage/semaphore-tokens':
         specifier: workspace:^
         version: link:../tokens
     devDependencies:

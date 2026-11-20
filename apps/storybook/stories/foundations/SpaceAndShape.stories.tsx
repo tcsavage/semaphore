@@ -1,4 +1,4 @@
-import { radius, spacing, stroke, usage } from "@semaphore/tokens";
+import { radius, spacing, stroke, usage } from "@tcsavage/semaphore-tokens";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import type { ReactNode } from "react";
 import { section } from "../guidelines";

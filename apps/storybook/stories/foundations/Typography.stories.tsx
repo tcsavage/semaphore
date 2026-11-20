@@ -1,4 +1,4 @@
-import { fontFamily, textStyles } from "@semaphore/tokens";
+import { fontFamily, textStyles } from "@tcsavage/semaphore-tokens";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { section } from "../guidelines";
 

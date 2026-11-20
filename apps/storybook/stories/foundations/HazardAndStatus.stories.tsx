@@ -1,4 +1,4 @@
-import { HazardBanner, Stat, Status, type StatusLevel } from "@semaphore/react";
+import { HazardBanner, Stat, Status, type StatusLevel } from "@tcsavage/semaphore-react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { section } from "../guidelines";
 

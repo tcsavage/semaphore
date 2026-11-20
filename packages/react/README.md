@@ -1,14 +1,14 @@
-# @semaphore/react
+# @tcsavage/semaphore-react
 
 React components for Semaphore, ported from the [Semaphore design system](https://claude.ai/artifact/FUYJJhpiydWw6qm8H1YRhq) bundle. Usage guidelines for each component live there.
 
 ```ts
-import "@semaphore/tokens/fonts.css";
-import "@semaphore/tokens/tokens.css";
-import "@semaphore/tokens/typography.css";
-import "@semaphore/react/styles.css";
+import "@tcsavage/semaphore-tokens/fonts.css";
+import "@tcsavage/semaphore-tokens/tokens.css";
+import "@tcsavage/semaphore-tokens/typography.css";
+import "@tcsavage/semaphore-react/styles.css";
 
-import { Bars, Stat, Status, encode } from "@semaphore/react";
+import { Bars, Stat, Status, encode } from "@tcsavage/semaphore-react";
 ```
 
 | Group | Components |

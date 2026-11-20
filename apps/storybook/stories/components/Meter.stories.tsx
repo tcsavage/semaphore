@@ -1,4 +1,4 @@
-import { Meter } from "@semaphore/react";
+import { Meter } from "@tcsavage/semaphore-react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { hueArg, patternArg } from "../args";
 import { componentGuide } from "../guidelines";

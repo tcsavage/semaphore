@@ -1,4 +1,4 @@
-import { encode, List, Mark, Status, type ListItem, type StatusLevel } from "@semaphore/react";
+import { encode, List, Mark, Status, type ListItem, type StatusLevel } from "@tcsavage/semaphore-react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { useState } from "react";
 import { fn } from "storybook/test";

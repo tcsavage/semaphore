@@ -1,4 +1,4 @@
-import { Bars, encode } from "@semaphore/react";
+import { Bars, encode } from "@tcsavage/semaphore-react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { SERVICES } from "../args";
 import { componentGuide } from "../guidelines";
