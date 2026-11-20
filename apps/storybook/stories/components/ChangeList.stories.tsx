@@ -1,5 +1,6 @@
 import { ChangeList } from "@semaphore/react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import { componentGuide } from "../guidelines";
 
 const meta: Meta<typeof ChangeList> = {
   title: "Components/Changes/ChangeList",
@@ -16,8 +17,7 @@ const meta: Meta<typeof ChangeList> = {
   parameters: {
     docs: {
       description: {
-        component:
-          "Changed items: colour is the item's category (module, area), the glyph is the change kind. Counts are neutral; removed paths are muted, never struck through.",
+        component: componentGuide("ChangeList"),
       },
     },
   },

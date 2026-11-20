@@ -1,13 +1,13 @@
 import { fontFamily, textStyles } from "@semaphore/tokens";
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import { section } from "../guidelines";
 
 const meta: Meta = {
   title: "Foundations/Typography",
   parameters: {
     docs: {
       description: {
-        component:
-          "Atkinson Hyperlegible Next for words, Atkinson Hyperlegible Mono for numbers and code, Noto Sans Math for Greek and maths. Each style is a class in `@semaphore/tokens/typography.css`.",
+        component: section("Typography"),
       },
     },
   },

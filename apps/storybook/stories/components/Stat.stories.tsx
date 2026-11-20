@@ -1,6 +1,7 @@
 import { Stat } from "@semaphore/react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { hueArg, levelArg, patternArg, symbolArg } from "../args";
+import { componentGuide } from "../guidelines";
 
 const meta: Meta<typeof Stat> = {
   title: "Components/Data marks/Stat",
@@ -10,8 +11,7 @@ const meta: Meta<typeof Stat> = {
   parameters: {
     docs: {
       description: {
-        component:
-          "A KPI tile. The delta is neutral ink with an arrow — direction is not judgement. Whether a change is good is said by `status`.",
+        component: componentGuide("Stat"),
       },
     },
   },

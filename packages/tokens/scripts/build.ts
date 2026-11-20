@@ -218,7 +218,8 @@ export const color = ${json(resolvedColor)} as const;
 export const colorAliases = ${json(colorAliases)} as const;
 
 /** The eight hues in category-slot order: hues[0] is cat-1. */
-export const hues = ${json(hues)} as const;
+export type Hue = ${hues.map((h) => JSON.stringify(h)).join(" | ")};
+export const hues = ${json(hues)} as const satisfies readonly Hue[];
 
 /** CSS font stacks; also the custom properties --font-{name}. */
 export const fontFamily = ${json(source.type.families)} as const;

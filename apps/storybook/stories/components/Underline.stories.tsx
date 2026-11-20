@@ -1,6 +1,7 @@
 import { Underline, UNDERLINES } from "@semaphore/react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { hueArg } from "../args";
+import { componentGuide } from "../guidelines";
 
 const meta: Meta<typeof Underline> = {
   title: "Components/Labels and signals/Underline",
@@ -10,8 +11,7 @@ const meta: Meta<typeof Underline> = {
   parameters: {
     docs: {
       description: {
-        component:
-          "A name carrying a colour identity through a thick underline, so mentions can be matched while scanning. The text stays ink. Never on links.",
+        component: componentGuide("Underline"),
       },
     },
   },

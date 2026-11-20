@@ -1,6 +1,7 @@
 import { Glyph, HUES } from "@semaphore/react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { hueArg, weightArg } from "../args";
+import { componentGuide } from "../guidelines";
 
 const meta: Meta<typeof Glyph> = {
   title: "Components/Labels and signals/Glyph",
@@ -15,8 +16,7 @@ const meta: Meta<typeof Glyph> = {
   parameters: {
     docs: {
       description: {
-        component:
-          "One character used as a symbol. Change kind is the glyph, never a colour: colour on a glyph means the item's category. Give `char` glyphs a `title`.",
+        component: componentGuide("Glyph"),
       },
     },
   },

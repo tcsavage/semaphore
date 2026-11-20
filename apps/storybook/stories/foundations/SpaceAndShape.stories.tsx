@@ -1,8 +1,12 @@
 import { radius, spacing, stroke, usage } from "@semaphore/tokens";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import type { ReactNode } from "react";
+import { section } from "../guidelines";
 
-const meta: Meta = { title: "Foundations/Space and shape" };
+const meta: Meta = {
+  title: "Foundations/Space and shape",
+  parameters: { docs: { description: { component: section("Space, shape and layout") } } },
+};
 export default meta;
 type Story = StoryObj;
 

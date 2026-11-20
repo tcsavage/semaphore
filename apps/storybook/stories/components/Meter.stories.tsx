@@ -1,6 +1,7 @@
 import { Meter } from "@semaphore/react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { hueArg, patternArg } from "../args";
+import { componentGuide } from "../guidelines";
 
 const meta: Meta<typeof Meter> = {
   title: "Components/Data marks/Meter",
@@ -10,8 +11,7 @@ const meta: Meta<typeof Meter> = {
   parameters: {
     docs: {
       description: {
-        component:
-          "A value against a known maximum. The fill's hue is the category of the thing measured, never its health: a nearly-full meter does not turn red.",
+        component: componentGuide("Meter"),
       },
     },
   },

@@ -2,6 +2,7 @@ import { Button } from "@semaphore/react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { fn } from "storybook/test";
 import { symbolArg } from "../args";
+import { componentGuide } from "../guidelines";
 
 const meta: Meta<typeof Button> = {
   title: "Components/Commands/Button",
@@ -11,8 +12,7 @@ const meta: Meta<typeof Button> = {
   parameters: {
     docs: {
       description: {
-        component:
-          "A command, neutral by default. At most one `primary` per view. `danger` is for destructive actions: red-ink text, red border and the octagon — never hazard stripes.",
+        component: componentGuide("Button"),
       },
     },
   },

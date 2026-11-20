@@ -1,6 +1,7 @@
 import { Status, WEIGHTS, type StatusLevel } from "@semaphore/react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { levelArg, weightArg } from "../args";
+import { componentGuide } from "../guidelines";
 
 const LEVELS: StatusLevel[] = ["ok", "info", "unknown", "warn", "danger"];
 
@@ -12,8 +13,7 @@ const meta: Meta<typeof Status> = {
   parameters: {
     docs: {
       description: {
-        component:
-          "The only home of status semantics: a symbol and a word, so it reads without colour. `warn` and `danger` carry the striped tab and never go below `outline`.",
+        component: componentGuide("Status"),
       },
     },
   },

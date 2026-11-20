@@ -2,6 +2,7 @@ import { encode, List, Mark, Status, type ListItem, type StatusLevel } from "@se
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { useState } from "react";
 import { fn } from "storybook/test";
+import { componentGuide } from "../guidelines";
 
 const HEALTH: [string, StatusLevel, string, string][] = [
   ["api", "ok", "Healthy", "eu-west-1 · p95 84 ms"],
@@ -25,8 +26,7 @@ const meta: Meta<typeof List> = {
   parameters: {
     docs: {
       description: {
-        component:
-          "Rows with a leading slot, title and description, and a trailing slot. `onSelect` makes rows buttons; selected rows get the neutral selection ground and a check.",
+        component: componentGuide("List"),
       },
     },
   },

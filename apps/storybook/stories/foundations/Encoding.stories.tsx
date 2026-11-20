@@ -1,5 +1,6 @@
 import { capacity, encode, encodeUnderline, Mark, PATTERNS, Underline } from "@semaphore/react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import { section } from "../guidelines";
 
 interface Args {
   hues: 6 | 8;
@@ -12,8 +13,7 @@ const meta: Meta<Args> = {
   parameters: {
     docs: {
       description: {
-        component:
-          "`encode(i)` maps category *i* to hue `i mod H` and pattern `⌊i / H⌋`, so the same index always looks the same. Past capacity it throws: group the tail into “Other”.",
+        component: section("The encoding grammar"),
       },
     },
   },

@@ -1,6 +1,7 @@
 import { Sparkline } from "@semaphore/react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { hueArg } from "../args";
+import { componentGuide } from "../guidelines";
 
 const SERIES = [120, 140, 135, 180, 260, 410, 620, 880, 1040, 1180, 1250, 1284];
 
@@ -12,8 +13,7 @@ const meta: Meta<typeof Sparkline> = {
   parameters: {
     docs: {
       description: {
-        component:
-          "The shape of a short series, with its last point marked. Show the current value beside it; never colour a sparkline by whether it is going up or down.",
+        component: componentGuide("Sparkline"),
       },
     },
   },

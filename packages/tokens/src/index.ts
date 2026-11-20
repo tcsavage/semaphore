@@ -1,10 +1,9 @@
-import { color, fontFamily, hues, pattern, radius, shadow, spacing, stroke, textStyles, themes } from "./generated.js";
+import { color, fontFamily, pattern, radius, shadow, spacing, stroke, textStyles, themes } from "./generated.js";
 
 export * from "./generated.js";
 
 export type Theme = (typeof themes)[number];
 export type ColorToken = keyof (typeof color)["light"];
-export type Hue = (typeof hues)[number];
 export type SpacingToken = keyof typeof spacing;
 export type RadiusToken = keyof typeof radius;
 export type ShadowToken = keyof (typeof shadow)["light"];

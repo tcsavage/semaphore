@@ -11,11 +11,20 @@ export const HUES: readonly Hue[] = hues;
 export const SAFE_HUES: readonly Hue[] = HUES.slice(0, 6);
 
 /** Category patterns, in order. Never diagonal: diagonals mean hazard. */
-export const PATTERNS = ["solid", "dots", "hlines", "vlines", "grid"] as const;
-export type Pattern = (typeof PATTERNS)[number];
+export type Pattern = "solid" | "dots" | "hlines" | "vlines" | "grid";
+export const PATTERNS = ["solid", "dots", "hlines", "vlines", "grid"] as const satisfies readonly Pattern[];
 
-export const CATEGORY_SYMBOLS = ["circle", "square", "diamond", "plus", "star", "ring", "frame", "bar"] as const;
-export type CategorySymbol = (typeof CATEGORY_SYMBOLS)[number];
+export type CategorySymbol = "circle" | "square" | "diamond" | "plus" | "star" | "ring" | "frame" | "bar";
+export const CATEGORY_SYMBOLS = [
+  "circle",
+  "square",
+  "diamond",
+  "plus",
+  "star",
+  "ring",
+  "frame",
+  "bar",
+] as const satisfies readonly CategorySymbol[];
 
 export type StatusLevel = "ok" | "info" | "unknown" | "warn" | "danger";
 export interface StatusInfo {
@@ -46,12 +55,12 @@ export const CHANGE: Readonly<Record<ChangeKind, { char: string; word: string }>
  * fill (primary) › outline (secondary) › underline / text (tertiary).
  * Same hue + same weight in one view = one meaning.
  */
-export const WEIGHTS = ["fill", "outline", "underline", "text"] as const;
-export type Weight = (typeof WEIGHTS)[number];
+export type Weight = "fill" | "outline" | "underline" | "text";
+export const WEIGHTS = ["fill", "outline", "underline", "text"] as const satisfies readonly Weight[];
 
 /** Underline styles: the pattern channel of the underline weight. Wavy is excluded (reads as an error). */
-export const UNDERLINES = ["solid", "double", "dashed", "dotted"] as const;
-export type UnderlineStyle = (typeof UNDERLINES)[number];
+export type UnderlineStyle = "solid" | "double" | "dashed" | "dotted";
+export const UNDERLINES = ["solid", "double", "dashed", "dotted"] as const satisfies readonly UnderlineStyle[];
 
 export interface EncodeOptions {
   /** Default 8; 6 keeps orange and red out of a view. */

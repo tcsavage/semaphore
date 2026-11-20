@@ -1,6 +1,7 @@
 import { DiffHunk } from "@semaphore/react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { hueArg } from "../args";
+import { componentGuide } from "../guidelines";
 
 const meta: Meta<typeof DiffHunk> = {
   title: "Components/Changes/DiffHunk",
@@ -21,8 +22,7 @@ const meta: Meta<typeof DiffHunk> = {
   parameters: {
     docs: {
       description: {
-        component:
-          "Added lines sit on the file's `-soft` tint, removed lines on `surface-sunken` in `ink-muted`. Change is never red/green.",
+        component: componentGuide("DiffHunk"),
       },
     },
   },

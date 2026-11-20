@@ -2,6 +2,7 @@ import { Menu, type MenuItem } from "@semaphore/react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { useState } from "react";
 import { fn } from "storybook/test";
+import { componentGuide } from "../guidelines";
 
 const meta: Meta<typeof Menu> = {
   title: "Components/Commands/Menu",
@@ -23,8 +24,7 @@ const meta: Meta<typeof Menu> = {
   parameters: {
     docs: {
       description: {
-        component:
-          "A button that opens a list of commands — the one floating surface. ↓ / Enter / Space open; ↑ ↓ Home End move; letters jump; Esc closes and returns focus.",
+        component: componentGuide("Menu"),
       },
       story: { height: "260px" },
     },

@@ -1,5 +1,6 @@
 import { Button, HazardBanner } from "@semaphore/react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import { componentGuide } from "../guidelines";
 
 const meta: Meta<typeof HazardBanner> = {
   title: "Components/Labels and signals/HazardBanner",
@@ -13,8 +14,7 @@ const meta: Meta<typeof HazardBanner> = {
   parameters: {
     docs: {
       description: {
-        component:
-          "A page-level notice for a live hazard: hazard tape over a tinted body. At most one danger and one warn per page; remove it when the condition clears.",
+        component: componentGuide("HazardBanner"),
       },
     },
   },

@@ -1,5 +1,6 @@
 import { CATEGORY_SYMBOLS, HUES, SymbolIcon, SYMBOLS, type SymbolName } from "@semaphore/react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import { componentGuide } from "../guidelines";
 
 const meta: Meta<typeof SymbolIcon> = {
   title: "Components/Labels and signals/Symbol",
@@ -13,8 +14,7 @@ const meta: Meta<typeof SymbolIcon> = {
   parameters: {
     docs: {
       description: {
-        component:
-          "16-unit shapes. Category symbols are a secondary channel; status shapes (triangle, octagon, circle-with-glyph) are reserved; control icons are always neutral.",
+        component: componentGuide("Symbol"),
       },
     },
   },

@@ -1,6 +1,7 @@
 import { Card, Menu, Meter, Sparkline, Status, Tag } from "@semaphore/react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { fn } from "storybook/test";
+import { componentGuide } from "../guidelines";
 
 const meta: Meta<typeof Card> = {
   title: "Components/Containers/Card",
@@ -9,8 +10,7 @@ const meta: Meta<typeof Card> = {
   parameters: {
     docs: {
       description: {
-        component:
-          "A bordered tile for one thing's information. Chrome is neutral. Pass `onClick` or `href` to make the whole card interactive — then it holds no other controls.",
+        component: componentGuide("Card"),
       },
     },
   },

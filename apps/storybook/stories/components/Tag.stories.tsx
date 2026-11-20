@@ -1,6 +1,7 @@
 import { CATEGORY_SYMBOLS, encode, Tag, WEIGHTS } from "@semaphore/react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { hueArg, SERVICES, symbolArg, weightArg } from "../args";
+import { componentGuide } from "../guidelines";
 
 const meta: Meta<typeof Tag> = {
   title: "Components/Labels and signals/Tag",
@@ -10,8 +11,7 @@ const meta: Meta<typeof Tag> = {
   parameters: {
     docs: {
       description: {
-        component:
-          "A short label naming a category. `fill` (default) is for the view's primary dimension; `outline`, `underline` and `text` for lesser ones. No hue gives a neutral tag.",
+        component: componentGuide("Tag"),
       },
     },
   },

@@ -1,6 +1,7 @@
 import { Disclosure } from "@semaphore/react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { fn } from "storybook/test";
+import { componentGuide } from "../guidelines";
 
 const meta: Meta<typeof Disclosure> = {
   title: "Components/Containers/Disclosure",
@@ -14,7 +15,7 @@ const meta: Meta<typeof Disclosure> = {
   parameters: {
     docs: {
       description: {
-        component: "Shows and hides a region. Summaries say what's inside and how much. Don't hide hazards inside a closed disclosure.",
+        component: componentGuide("Disclosure"),
       },
     },
   },

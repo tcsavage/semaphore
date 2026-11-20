@@ -53,7 +53,15 @@ const preview: Preview = {
     layout: "fullscreen",
     controls: { expanded: true, sort: "requiredFirst" },
     options: {
-      storySort: { order: ["Introduction", "Foundations", "Components"] },
+      storySort: {
+        order: [
+          "Introduction",
+          "Foundations",
+          ["Colour", "Typography", "Space and shape", "Encoding grammar", "Glyphs", "Hazard and status", "Iconography", "Diagrams"],
+          "Components",
+          ["Data marks", "Containers", "Labels and signals", "Commands", "Changes"],
+        ],
+      },
     },
   },
 };

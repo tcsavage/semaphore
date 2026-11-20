@@ -1,6 +1,7 @@
 import { CATEGORY_SYMBOLS, HUES, Mark, PATTERNS } from "@semaphore/react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { hueArg, patternArg, symbolArg } from "../args";
+import { componentGuide } from "../guidelines";
 
 const meta: Meta<typeof Mark> = {
   title: "Components/Data marks/Mark",
@@ -10,8 +11,7 @@ const meta: Meta<typeof Mark> = {
   parameters: {
     docs: {
       description: {
-        component:
-          "The swatch for one category: a hue fill with an optional pattern, a hue-coloured symbol, or a glyph. Get hue and pattern from `encode(i)`.",
+        component: componentGuide("Mark"),
       },
     },
   },

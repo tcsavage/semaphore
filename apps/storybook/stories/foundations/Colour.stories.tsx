@@ -1,10 +1,11 @@
 import { color, hues, usage, type ColorToken } from "@semaphore/tokens";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import type { CSSProperties } from "react";
+import { section } from "../guidelines";
 
 const meta: Meta = {
   title: "Foundations/Colour",
-  parameters: { docs: { description: { component: "Every colour token, with its value in each theme and what it is for." } } },
+  parameters: { docs: { description: { component: `${section("Colour")}\n\n## Colour weights\n\n${section("Colour weights")}` } } },
 };
 export default meta;
 type Story = StoryObj;

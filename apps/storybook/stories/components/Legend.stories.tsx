@@ -1,6 +1,7 @@
 import { Legend } from "@semaphore/react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { SERVICES } from "../args";
+import { componentGuide } from "../guidelines";
 
 const meta: Meta<typeof Legend> = {
   title: "Components/Labels and signals/Legend",
@@ -10,8 +11,7 @@ const meta: Meta<typeof Legend> = {
   parameters: {
     docs: {
       description: {
-        component:
-          "Category keys in canonical order. Items without a hue are encoded by position. Set `neutral` for a legend of a non-colour dimension.",
+        component: componentGuide("Legend"),
       },
     },
   },

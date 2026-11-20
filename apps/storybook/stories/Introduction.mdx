@@ -1,25 +1,20 @@
-import { Meta } from "@storybook/addon-docs/blocks";
+import { Markdown, Meta } from "@storybook/addon-docs/blocks";
+import { overview, sections } from "./guidelines";
 
 <Meta title="Introduction" />
 
 # Semaphore
 
-The visual language for personal dashboards and custom tooling: built for reading at a glance and at a distance. One legible type family, a neutral frame, and colour spent only on things that mean something. Every signal is said twice — in colour, and in a pattern, a symbol or a word.
+<Markdown>{overview}</Markdown>
 
 Use the **Theme** menu in the toolbar to switch between light, dark, or both side by side.
 
-## Principles
-
-1. **Legibility first.** Nothing below `caption` (12px). Text meets 4.5:1 and meaningful marks 3:1, in both themes.
-2. **Colour is signal, never decoration.** Chrome, controls, focus and selection are neutral.
-3. **Say it twice.** A hue is always backed by a pattern, symbol, position or label.
-4. **Hazard stripes are sacred.** Diagonal stripes mean a hazard and nothing else.
-5. **Numbers are data, not prose.** Mono, tabular, slashed-zero, right-aligned.
+<Markdown>{sections("Principles", "Components at a glance", "Writing")}</Markdown>
 
 ## Packages
 
 ```ts
-import "@semaphore/tokens/fonts.css";      // optional
+import "@semaphore/tokens/fonts.css";      // optional: Google Fonts
 import "@semaphore/tokens/tokens.css";
 import "@semaphore/tokens/typography.css";
 import "@semaphore/react/styles.css";
@@ -28,6 +23,8 @@ import { Stat, Status, encode } from "@semaphore/react";
 import { colorValue, hues } from "@semaphore/tokens";
 ```
 
-Set `data-theme="dark"` on `<html>` (or any subtree) for dark.
+Set `data-theme="dark"` on `<html>` (or any subtree) for dark; light is the default.
 
-The full guidelines live in the [Semaphore design system](https://claude.ai/artifact/FUYJJhpiydWw6qm8H1YRhq).
+Outside React, reuse `@semaphore/react/styles.css` alone (`.sm-pat-*`, `.sm-hazard`, `.sm-hue-*`, `.sm-u`, `.sm-dg-*`). In matplotlib, Vega or D3, take colours from `@semaphore/tokens` in `hues` (cat-N) order and map patterns to hatches (`''`, `'..'`, `'--'`, `'||'`, `'++'`); never `'//'` or `'\\'`.
+
+The guidelines on these pages are copied from the [Semaphore design system](https://claude.ai/artifact/FUYJJhpiydWw6qm8H1YRhq).
