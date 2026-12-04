@@ -32,7 +32,6 @@
   "scripts": {
     "generate": "node scripts/build.ts",
     "build": "node scripts/build.ts && tsc -p tsconfig.build.json",
-    "prepare": "node scripts/build.ts && tsc -p tsconfig.build.json",
     "typecheck": "node scripts/build.ts && tsc -p tsconfig.json",
     "test": "vitest run"
   },

@@ -1,15 +1,20 @@
 #!/bin/sh
-# Releases the packages at a version: sets it in each package, checks
-# everything, commits, tags vVERSION and pushes the commit and tag together.
+# Releases the packages at a version: sets it in each package, checks and
+# builds everything, commits, tags vVERSION and pushes main and the tag
+# together.
 #
 #   pnpm release 0.2.0            release 0.2.0
 #   pnpm release 0.2.0 --no-push  do all but the push, to push by hand
 #
 # It starts from main, clean and level with origin. If the packages are
-# already at the version, there is nothing to commit, and it only tags.
-# Pushing main makes the publish workflow publish the new version to GitHub
-# Packages; the tag is what a Git dependency pins to, such as
-# github:tcsavage/semaphore#v0.2.0&path:/packages/tokens.
+# already at the version, there is nothing to commit on main.
+#
+# The tag is what a Git dependency pins to, such as
+# github:tcsavage/semaphore#v0.2.0&path:/packages/tokens. Package managers
+# may install from Git without running build scripts, as Nix does, so the
+# tag is not on main: it is on a commit of its own, after main's, that adds
+# each package's built dist/. main never holds built files. Pushing main
+# makes the publish workflow publish the new version to GitHub Packages.
 set -eu
 
 usage() {
@@ -54,14 +59,29 @@ for package in packages/*/package.json; do
   ' "$package" "$version"
 done
 
+# Built from scratch, so the release holds nothing stale.
+rm -rf packages/*/dist
 pnpm check
 
 if [ -n "$(git status --porcelain)" ]; then
   git commit --quiet --all --message "Release $version"
-  echo "Committed: Release $version"
+  echo "Committed to main: Release $version"
 fi
-git tag --annotate "$tag" --message "Release $version"
-echo "Tagged $tag"
+
+# The release commit: main's tree with the built files, which .gitignore
+# keeps out of main, added in an index of its own, so the working tree and
+# main are left as they are.
+index_dir="$(mktemp -d)"
+trap 'rm -rf "$index_dir"' EXIT
+GIT_INDEX_FILE="$index_dir/index"
+export GIT_INDEX_FILE
+git read-tree HEAD
+git add --force packages/*/dist
+tree="$(git write-tree)"
+unset GIT_INDEX_FILE
+release="$(git commit-tree "$tree" -p HEAD -m "Release $version, with built files")"
+git tag --annotate "$tag" --message "Release $version" "$release"
+echo "Tagged $tag: $(git log --oneline -1 "$release")"
 
 if [ "$push" = yes ]; then
   git push --atomic origin main "$tag"
