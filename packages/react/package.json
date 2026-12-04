@@ -1,6 +1,6 @@
 {
   "name": "@tcsavage/semaphore-react",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Semaphore React components: data marks, labels and signals, containers, commands and change views.",
   "license": "UNLICENSED",
   "repository": {
